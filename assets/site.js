@@ -152,14 +152,24 @@
       formId: 'form-inv'
     },
     'property': {
-      title: 'Introduce a property opportunity',
+      title: 'Apply to work with us',
       intro: 'Tell us about the property opportunity, and what you want to achieve.',
       formId: 'form-prop'
     },
     'introducer': {
-      title: 'Apply to join the ecosystem',
-      intro: 'Tell us about your professional network and the introductions you have in mind.',
+      title: 'Apply to work with us',
+      intro: 'Tell us about your firm, your clients and the referrals you have in mind.',
       formId: 'form-intro'
+    },
+    'energy': {
+      title: 'Apply to work with us — Energy',
+      intro: 'Tell us about your business or trade, what you want to achieve, and by when.',
+      formId: 'form-en'
+    },
+    'commodities': {
+      title: 'Apply to work with us — Commodities',
+      intro: 'Tell us about your business or trade, what you want to achieve, and by when.',
+      formId: 'form-cm'
     }
   };
   var cfg = configs[type] || configs['business-owner'];
@@ -180,5 +190,35 @@
     sel.addEventListener('change', function () {
       this.classList.toggle('has-value', this.value !== '');
     });
+  });
+})();
+
+/* ─── Menu groups (Focus sectors, Services, Who we work with) ─ */
+(function () {
+  var toggles = document.querySelectorAll('.sub-toggle');
+  function closeAll(except) {
+    toggles.forEach(function (t) {
+      if (t !== except) { t.setAttribute('aria-expanded', 'false'); t.parentNode.classList.remove('open'); }
+    });
+  }
+  toggles.forEach(function (t) {
+    t.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = t.getAttribute('aria-expanded') !== 'true';
+      closeAll(t);
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.parentNode.classList.toggle('open', open);
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.has-sub')) closeAll(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+})();
+
+/* ─── Cookie settings link (footer): show the choice again ─ */
+(function () {
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-cookie-settings]')) return;
+    var b = document.getElementById('pc-banner');
+    if (b) { b.style.display = 'block'; document.body.style.paddingBottom = b.offsetHeight + 'px'; }
   });
 })();

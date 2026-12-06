@@ -85,7 +85,7 @@ ul, ol { list-style: none; }
   height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 32px;
 }
 .nav-menu { display: flex; align-items: center; gap: 36px; }
-.nav-links { display: flex; gap: 30px; }
+.nav-links { display: flex; gap: 24px; }
 .nav-links a {
   font-family: var(--sans); font-size: 0.68rem; font-weight: 500;
   letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
@@ -98,7 +98,7 @@ ul, ol { list-style: none; }
   font-family: var(--sans); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em;
   text-transform: uppercase; color: var(--navy); min-height: 44px; min-width: 44px; padding: 0 16px;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1280px) {
   .nav-toggle { display: inline-flex; align-items: center; }
   .nav-menu {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -584,3 +584,34 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 
 /* ─── JOIN OUR ECOSYSTEM: second list heading ─── */
 .sec .panel-h2 { margin-top: 72px; }
+
+/* ─── Menu groups (added Dec 2026) ─────────────────────── */
+.nav-links { align-items: center; }
+.has-sub { position: relative; }
+.sub-toggle { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; font-family: var(--sans); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.sub-toggle::after { content: ''; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s ease; }
+.has-sub.open .sub-toggle::after { transform: rotate(-135deg) translateY(-2px); }
+.sub-toggle:hover, .has-sub.is-current .sub-toggle { color: var(--navy); }
+.sub { display: none; position: absolute; top: 100%; left: -20px; min-width: 260px; background: var(--bg); border: 1px solid var(--rule); box-shadow: 0 12px 30px rgba(22, 43, 71, 0.08); padding: 10px 0; z-index: 60; }
+.has-sub.open .sub { display: block; }
+@media (hover: hover) and (min-width: 1281px) { .has-sub:hover .sub, .has-sub:focus-within .sub { display: block; } }
+.sub li { list-style: none; }
+.nav-links .sub a { display: block; padding: 10px 20px; white-space: nowrap; }
+@media (max-width: 1280px) {
+  .nav-links { align-items: stretch; }
+  .sub-toggle { width: 100%; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--rule); }
+  .sub { position: static; box-shadow: none; border: 0; padding: 0 0 8px 16px; min-width: 0; }
+  .nav-links .sub a { min-height: 44px; padding: 0; border-bottom: 0; }
+}
+
+/* ─── Key activities in process steps ──────────────────── */
+.step-key-label { font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin: 14px 0 6px; display: block; }
+.step-key { font-size: 0.95rem; }
+.step-list { margin: 0 0 8px 18px; padding: 0; }
+.step-list li { font-size: 0.98rem; line-height: 1.6; margin-bottom: 4px; }
+.prose .list { margin: 0 0 0 20px; padding: 0; }
+.prose .list li { margin-bottom: 12px; line-height: 1.7; }
+
+/* ─── Footer cookie settings link ──────────────────────── */
+.footer-link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.footer-link-btn:hover { color: var(--gold); }
