@@ -650,3 +650,5 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .card .link-arrow::after { content: ''; position: absolute; inset: 0; }
 .card:has(.link-arrow) { cursor: pointer; }
 .card:has(.link-arrow):hover .link-arrow { gap: 16px; color: var(--gold); }
+.opp-cta { margin-bottom: 40px; }
+.opp-disclaimer { max-width: 760px; }
