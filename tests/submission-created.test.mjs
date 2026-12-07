@@ -181,3 +181,17 @@ for (const form of ['application-energy', 'application-commodities']) {
   assert.match(a2.contact.background, /^REVIEW: no process matched/)
   ok(`${form}: plan mapped like business owner; physical trade flagged for review`)
 }
+
+// Property Investability Assessment "Download the sample" form: name, email, project type only (no phone)
+{
+  const p = { payload: { form_name: 'application-pia-sample', created_at: '2026-12-07T09:00:00Z', data: { 'form-name': 'application-pia-sample', name: 'Jane Public', email: 'jane@example.com', 'project-type': 'Refinancing', 'bot-field': '' } } }
+  const a = buildApplication(p.payload)
+  assert.equal(a.process, 'Property')
+  assert.equal(a.contact.phone, null)
+  assert.match(a.contact.background, /Property Investability Assessment sample form/)
+  assert.match(a.contact.background, /Project type: Refinancing/)
+  const { s, db } = fakeDb()
+  await processApplication(a, db, '2026-12-07T09:00:00Z')
+  assert.equal(s.contacts.length, 1); assert.equal(s.steps.length, 1)
+  console.log('PASS application-pia-sample: contact created, process Property, step 1 ticked')
+}

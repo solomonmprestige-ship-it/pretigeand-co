@@ -72,6 +72,14 @@ const FORMS = {
       ['situation', 'Goals and timescale', 'goals'],
     ],
   },
+  // Property Investability Assessment page: "Download the sample" (name, email, project type only)
+  'application-pia-sample': {
+    label: 'Property Investability Assessment sample',
+    process: 'Property',
+    fields: [
+      ['project-type', 'Project type', 'goals'],
+    ],
+  },
   'application-introducer': {
     label: 'Introducer',
     process: 'Introducer',
