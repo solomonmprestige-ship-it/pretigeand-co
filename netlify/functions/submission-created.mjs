@@ -49,6 +49,29 @@ const FORMS = {
       ['description', 'Brief description', 'goals'],
     ],
   },
+  // Energy and Commodities pages: same questions as the business owner form; Netlify emails energy@ / commodities@
+  'application-energy': {
+    label: 'Energy',
+    usePlan: true,
+    fields: [
+      ['company', 'Company name', 'profile'],
+      ['company-status', 'Company status', 'profile'],
+      ['service', 'Sector', 'profile'],
+      ['plan', 'What are you planning?', 'goals'],
+      ['situation', 'Goals and timescale', 'goals'],
+    ],
+  },
+  'application-commodities': {
+    label: 'Commodities',
+    usePlan: true,
+    fields: [
+      ['company', 'Company name', 'profile'],
+      ['company-status', 'Company status', 'profile'],
+      ['service', 'Sector', 'profile'],
+      ['plan', 'What are you planning?', 'goals'],
+      ['situation', 'Goals and timescale', 'goals'],
+    ],
+  },
   'application-introducer': {
     label: 'Introducer',
     process: 'Introducer',
@@ -109,7 +132,7 @@ export function buildApplication(payload) {
   // Process
   let process = form.process || ''
   let review = ''
-  if (formName === 'application-business-owner') {
+  if (formName === 'application-business-owner' || form.usePlan) {
     process = PLAN_TO_PROCESS[answers.plan] || ''
     if (!process) review = 'REVIEW: no process matched'
   } else if (!process) {

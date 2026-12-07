@@ -170,3 +170,14 @@ function checkCols(table, cols, where) {
   const db = makeDb('KEY', fake); await db.findContactByEmail('a_b@x.com'); await db.insertContact({ name: 'n' }); await db.upsertStep({ a: 1 }); await db.setProcessIfEmpty('u1', 'Property')
   console.log(seen.map(s => s.method + ' ' + decodeURIComponent(s.url).replace('https://hifvkyqkqhwzcmuuihyd.supabase.co/rest/v1/', '')).join('\n')); ok('REST requests built') }
 console.log('\nALL', n, 'CHECKS PASSED (no live database touched)')
+
+// ---- Energy and Commodities forms (added Dec 2026)
+for (const form of ['application-energy', 'application-commodities']) {
+  const { db } = fakeDb()
+  const { a } = await run(mk(form, { company: 'Acme Energy Ltd', 'company-status': 'Established — 5–10 years', plan: 'Selling the whole company', situation: 'Exit in 12 months', service: 'Energy' }), db)
+  assert.equal(a.contact.process, 'Selling a business'); assert.match(a.contact.background, /Company name: Acme Energy Ltd/)
+  const { db: db2 } = fakeDb()
+  const { a: a2 } = await run(mk(form, { company: 'Acme', plan: 'A physical trade', situation: 'x' }), db2)
+  assert.match(a2.contact.background, /^REVIEW: no process matched/)
+  ok(`${form}: plan mapped like business owner; physical trade flagged for review`)
+}
