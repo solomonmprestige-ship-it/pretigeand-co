@@ -641,3 +641,9 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 }
 @media (min-width: 861px) { .testimonials-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 961px) { .stat-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* Whole card clicks through to its page */
+.card { position: relative; }
+.card .link-arrow::after { content: ''; position: absolute; inset: 0; }
+.card:has(.link-arrow) { cursor: pointer; }
+.card:has(.link-arrow):hover .link-arrow { gap: 16px; color: var(--gold); }
