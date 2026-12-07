@@ -327,7 +327,10 @@ ul, ol { list-style: none; }
 .footer-col ul { display: flex; flex-direction: column; gap: 4px; }
 .footer-col a { font-size: 0.95rem; color: var(--muted); transition: color 0.2s ease; display: inline-flex; align-items: center; min-height: 32px; }
 .footer-col a:hover { color: var(--gold); }
-.footer-legal { padding: 28px 0; border-bottom: 1px solid var(--rule); font-size: 0.82rem; line-height: 1.7; color: var(--muted); max-width: 900px; }
+.footer-legal { padding: 28px 0 0; font-size: 0.82rem; line-height: 1.7; color: var(--muted); max-width: 900px; }
+.footer-legal p { margin: 0 0 12px; }
+.footer-legal .footer-bottom { margin: 0; padding: 0; display: block; font: inherit; letter-spacing: normal; text-transform: none; color: var(--muted); }
+.footer-legal .footer-top { display: inline; min-height: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .footer-bottom .motto-inline { color: var(--gold-soft); font-weight: 600; }
 .footer-top { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
@@ -562,7 +565,7 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .cover--plain:not(:has(.cover-eyebrow)) .cover-statement { margin-top: 0; }
 .apply-panel.closing h2 { margin-bottom: 14px; }
 @media (max-width: 900px), (pointer: coarse) {
-  .footer-col a { min-height: 44px; }
+  .footer-col a, .footer-link-btn { min-height: 44px; }
   .footer-col ul { gap: 0; }
 }
 .cover--plain .cover-statement + .cover-line, .cover--plain .cover-statement + .cover-sub { margin-top: 24px; }
@@ -618,7 +621,7 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .prose .list-head { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--navy); margin: 0 0 12px; line-height: 1.5; }
 
 /* ─── Footer cookie settings link ──────────────────────── */
-.footer-link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.footer-link-btn { background: none; border: 0; padding: 0; font-family: inherit; font-size: 0.95rem; color: var(--muted); cursor: pointer; text-align: left; min-height: 32px; display: inline-flex; align-items: center; transition: color 0.2s ease; }
 .footer-link-btn:hover { color: var(--gold); }
 
 /* ─── NO EMPTY CELLS: last row always fills the grid ─── */
