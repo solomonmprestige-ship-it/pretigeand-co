@@ -55,3 +55,8 @@
   from = "/api/crm/deals"
   to = "/.netlify/functions/crm-deals"
   status = 200
+
+[[headers]]
+  for = "/property-investability-assessment/*.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex"

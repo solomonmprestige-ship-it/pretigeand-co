@@ -661,3 +661,11 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
   .nav-menu .btn { white-space: nowrap; }
 }
 .portfolio-runs { margin-top: 32px; }
+
+/* Property Investability Assessment page */
+.pia-ctas .wrap { display: flex; flex-wrap: wrap; gap: 16px; }
+.pia-form { display: flex; flex-direction: column; gap: 28px; max-width: 760px; }
+.pia-privacy { font-size: 0.9rem; color: var(--muted, #5b6573); margin: 0; }
+.success-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.sec.pia-ctas { padding-top: 48px; padding-bottom: 48px; }
+.items + .prose { margin-top: 48px; }
