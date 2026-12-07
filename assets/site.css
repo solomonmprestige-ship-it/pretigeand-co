@@ -652,3 +652,11 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .card:has(.link-arrow):hover .link-arrow { gap: 16px; color: var(--gold); }
 .opp-cta { margin-bottom: 40px; }
 .opp-disclaimer { max-width: 760px; }
+
+/* Menu on one line at desktop */
+@media (min-width: 1281px) {
+  .nav-links a, .sub-toggle { white-space: nowrap; letter-spacing: 0.14em; }
+  .nav-links { gap: 12px; }
+  .nav-menu { gap: 24px; }
+  .nav-menu .btn { white-space: nowrap; }
+}
