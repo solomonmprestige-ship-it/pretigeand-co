@@ -607,10 +607,13 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 /* ─── Key activities in process steps ──────────────────── */
 .step-key-label { font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin: 14px 0 6px; display: block; }
 .step-key { font-size: 0.95rem; }
-.step-list { margin: 0 0 8px 18px; padding: 0; }
-.step-list li { font-size: 0.98rem; line-height: 1.6; margin-bottom: 4px; }
-.prose .list { margin: 0 0 0 20px; padding: 0; }
-.prose .list li { margin-bottom: 12px; line-height: 1.7; }
+.step-list { margin: 0 0 8px; padding: 0; list-style: none; }
+.step-list li { font-size: 1.02rem; line-height: 1.7; margin: 0; }
+.prose .list { margin: 0; padding: 0; list-style: none; }
+.prose .list li { margin: 0; padding: 0; line-height: 1.7; font-size: inherit; }
+.prose .list li:last-child { margin-bottom: 0; }
+/* Intro text that runs straight into a list: same gap as between paragraphs */
+.sec-intro:has(p:not(.eyebrow)):has(+ .prose > .list:first-child) { margin-bottom: 20px; }
 
 /* ─── Footer cookie settings link ──────────────────────── */
 .footer-link-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
