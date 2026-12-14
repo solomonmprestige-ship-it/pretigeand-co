@@ -184,6 +184,9 @@ ul, ol { list-style: none; }
 .cover-rule::before, .cover-rule::after { content: ''; flex: 0 1 90px; height: 1px; background: var(--line); }
 .cover-motto { font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: #E9DCC4; }
 .cover-line { font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.75rem); color: #FFFFFF; line-height: 1.4; }
+/* Home hero: the question leads, the H1 sits beneath it */
+.cover-question { font-family: var(--serif); font-weight: 400; color: #FFFFFF; font-size: clamp(2.8rem, 6.6vw, 6.2rem); line-height: 1.08; letter-spacing: 0.005em; }
+.cover-statement--sub { font-size: clamp(1.15rem, 2.1vw, 1.7rem); letter-spacing: 0.06em; margin-top: 28px; color: #FFFFFF; }
 .cover-sub { margin-top: 14px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: rgba(255, 255, 255, 0.9); line-height: 1.6; max-width: 620px; }
 .cover-place {
   position: absolute; left: 0; right: 0; bottom: 58px; z-index: 3; text-align: center;
