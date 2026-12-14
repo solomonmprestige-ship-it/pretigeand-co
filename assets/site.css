@@ -675,3 +675,5 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .sec.pia-ctas { padding-top: 48px; padding-bottom: 48px; }
 .items + .prose { margin-top: 48px; }
 
+
+.band-q { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.35; color: var(--navy); margin: 28px 0; }
