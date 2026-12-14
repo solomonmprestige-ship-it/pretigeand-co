@@ -675,4 +675,3 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .sec.pia-ctas { padding-top: 48px; padding-bottom: 48px; }
 .items + .prose { margin-top: 48px; }
 
-.sec-sub { font-family: var(--serif); font-style: italic; color: var(--navy); font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.4; margin: -8px 0 24px; }
