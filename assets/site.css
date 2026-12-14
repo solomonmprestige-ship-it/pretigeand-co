@@ -187,6 +187,7 @@ ul, ol { list-style: none; }
 /* Home hero: the question leads, the H1 sits beneath it */
 .cover-question { font-family: var(--serif); font-weight: 400; color: #FFFFFF; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.15; max-width: 22ch; margin: 0 auto; letter-spacing: 0.005em; }
 .cover-statement--sub { font-size: clamp(1.15rem, 2.1vw, 1.7rem); letter-spacing: 0.06em; margin-top: 28px; color: #FFFFFF; }
+.band-statement { font-family: var(--serif); color: var(--navy); font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.25; margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
 .lead-quote { font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--gold); line-height: 1.4; margin-bottom: 18px; }
 .cover-sub { margin-top: 14px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: rgba(255, 255, 255, 0.9); line-height: 1.6; max-width: 620px; }
 .cover-place {
