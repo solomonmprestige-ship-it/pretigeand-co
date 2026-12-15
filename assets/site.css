@@ -699,3 +699,7 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
   .oe-step p { font-size: 1.05rem; line-height: 1.75; }
   .motto-band--pillars { padding-top: 56px; }
 }
+.oe-step--plain { grid-template-columns: 1fr; }
+.home-lead-sec .sec-intro { margin-bottom: 0; }
+.home-lead-sec .prose p { font-size: 1.1rem; line-height: 1.8; }
+.sec--text .sec-intro { margin-bottom: 0; }
