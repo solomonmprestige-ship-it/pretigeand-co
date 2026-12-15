@@ -738,3 +738,9 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 /* Alignment: every section shares the home page content width */
 .markets-inner, .testimonials-inner { max-width: var(--max); padding: 0 var(--gutter); }
 .steps-cta { margin-top: 40px; }
+
+/* Sector pages: centred button under the lead statement; trade steps in the home page layout */
+.lead-cta { display: flex; justify-content: center; margin-top: 40px; }
+.lead-cta .btn { margin-top: 0; }
+.oe-step-head { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; color: var(--navy); margin: 0 0 8px; line-height: 1.5; }
+.oe-step--plain .btn { margin-top: 0; justify-self: start; }
