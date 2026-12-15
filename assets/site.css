@@ -669,3 +669,11 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .success-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 .sec.pia-ctas { padding-top: 48px; padding-bottom: 48px; }
 .items + .prose { margin-top: 48px; }
+
+/* Home: motto alone under the photo; lead statement */
+.motto-band--top { padding: 56px 0 0; border-bottom: none; }
+.motto-band--top .motto-head { margin-bottom: 0; }
+.home-lead { font-family: var(--serif); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--navy); margin-bottom: 44px; }
+@media (max-width: 760px) { .motto-band--top { padding: 40px 0 0; } .home-lead { margin-bottom: 32px; } }
+.motto-band--pillars { padding-top: 48px; }
+@media (max-width: 760px) { .motto-band--pillars { padding-top: 24px; } }
