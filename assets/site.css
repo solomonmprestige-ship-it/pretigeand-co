@@ -735,3 +735,5 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .apply-panel::before, .cover--plain::before { display: none; }
 .apply-panel { padding: 96px 0; }
 @media (max-width: 600px) { .apply-panel { padding: 64px 0; } }
+/* Alignment: every section shares the home page content width */
+.markets-inner, .testimonials-inner { max-width: var(--max); padding: 0 var(--gutter); }
