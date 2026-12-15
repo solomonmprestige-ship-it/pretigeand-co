@@ -744,3 +744,5 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .lead-cta .btn { margin-top: 0; }
 .oe-step-head { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; color: var(--navy); margin: 0 0 8px; line-height: 1.5; }
 .oe-step--plain .btn { margin-top: 0; justify-self: start; }
+.lead-body { font-size: 1.1rem; line-height: 1.8; color: var(--text); max-width: 720px; margin: 28px auto 0; text-align: center; }
+@media (max-width: 760px) { .lead-body { font-size: 1.05rem; line-height: 1.75; } }
