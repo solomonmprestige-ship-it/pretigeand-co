@@ -703,3 +703,35 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .home-lead-sec .sec-intro { margin-bottom: 0; }
 .home-lead-sec .prose p { font-size: 1.1rem; line-height: 1.8; }
 .sec--text .sec-intro { margin-bottom: 0; }
+/* Motto explanations: no extra lines or empty space around them */
+.motto-band--pillars { padding: 56px 0; border-top: none; border-bottom: none; }
+.motto-band--pillars .motto-pillars { border-top: none; }
+.motto-band--pillars .motto-pillars p { padding-top: 0; }
+.sec:has(+ .motto-band--pillars) { border-bottom: none; padding-bottom: 72px; }
+.motto-band--pillars + .sec { padding-top: 72px; }
+@media (max-width: 760px) {
+  .motto-band--pillars { padding: 32px 0; }
+  .motto-band--pillars .motto-pillars p:first-child { border-top: none; }
+  .sec:has(+ .motto-band--pillars) { padding-bottom: 48px; }
+  .motto-band--pillars + .sec { padding-top: 48px; }
+}
+
+/* Site-wide clean-up (Sol 15 Dec): no divider lines between sections, no empty space */
+.sec, .motto-band, .testimonials, .apply-panel, .cover--plain, .blog-cta, .tl-section { border-top: none; border-bottom: none; }
+.motto-pillars { border-top: none; }
+.motto-pillars p { padding-top: 0; }
+.sec { padding: 88px 0; }
+.sec-intro:last-child, .wrap > .sec-intro:only-child { margin-bottom: 0; }
+.motto-band { padding: 64px 0; }
+.motto-band--top { padding: 64px 0 0; }
+.oe-sec { padding: 96px 0; }
+@media (max-width: 760px) {
+  .sec { padding: 56px 0; }
+  .motto-band { padding: 40px 0; }
+  .motto-band--top { padding: 40px 0 0; }
+  .motto-pillars p:first-child { border-top: none; }
+  .oe-sec { padding: 64px 0; }
+}
+.apply-panel::before, .cover--plain::before { display: none; }
+.apply-panel { padding: 96px 0; }
+@media (max-width: 600px) { .apply-panel { padding: 64px 0; } }
