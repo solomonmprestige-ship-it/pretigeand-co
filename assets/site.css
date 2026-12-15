@@ -670,10 +670,32 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .sec.pia-ctas { padding-top: 48px; padding-bottom: 48px; }
 .items + .prose { margin-top: 48px; }
 
-/* Home: motto alone under the photo; lead statement */
-.motto-band--top { padding: 56px 0 0; border-bottom: none; }
+/* Home: motto alone under the photo; lead statement; Open and Explore steps */
+.motto-band--top { padding: 72px 0 0; border-bottom: none; }
 .motto-band--top .motto-head { margin-bottom: 0; }
-.home-lead { font-family: var(--serif); font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.45; color: var(--navy); margin-bottom: 44px; }
-@media (max-width: 760px) { .motto-band--top { padding: 40px 0 0; } .home-lead { margin-bottom: 32px; } }
-.motto-band--pillars { padding-top: 48px; }
-@media (max-width: 760px) { .motto-band--pillars { padding-top: 24px; } }
+.home-lead-sec { padding-top: 56px; padding-bottom: 96px; }
+.home-lead { font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.3rem); line-height: 1.4; color: var(--navy); max-width: 880px; margin: 0 auto; text-align: center; }
+.oe-sec { padding: 112px 0; }
+.oe-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+.oe-head { position: sticky; top: 140px; }
+.oe-head h2 { margin-bottom: 0; }
+.oe-head::after { content: ''; display: block; width: 64px; height: 1px; background: var(--line); margin-top: 32px; }
+.oe-step { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 36px 0; border-top: 1px solid var(--rule); }
+.oe-step:first-child { border-top: none; padding-top: 6px; }
+.oe-step:last-child { padding-bottom: 0; }
+.oe-num { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; color: var(--gold); }
+.oe-step p { font-size: 1.1rem; line-height: 1.8; color: var(--text); margin: 0; }
+.motto-band--pillars { padding-top: 88px; }
+@media (max-width: 900px) {
+  .oe-grid { grid-template-columns: 1fr; gap: 40px; }
+  .oe-head { position: static; }
+}
+@media (max-width: 760px) {
+  .motto-band--top { padding: 48px 0 0; }
+  .home-lead-sec { padding-top: 40px; padding-bottom: 64px; }
+  .home-lead { font-size: 1.45rem; }
+  .oe-sec { padding: 72px 0; }
+  .oe-step { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
+  .oe-step p { font-size: 1.05rem; line-height: 1.75; }
+  .motto-band--pillars { padding-top: 56px; }
+}
