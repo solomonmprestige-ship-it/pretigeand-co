@@ -746,3 +746,7 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .oe-step--plain .btn { margin-top: 0; justify-self: start; }
 .lead-body { font-size: 1.1rem; line-height: 1.8; color: var(--text); max-width: 720px; margin: 28px auto 0; text-align: center; }
 @media (max-width: 760px) { .lead-body { font-size: 1.05rem; line-height: 1.75; } }
+/* PIA page (17 Dec): two buttons under the statement, checks note under the steps */
+.lead-cta--two { flex-wrap: wrap; gap: 16px; }
+.oe-note { margin: 36px 0 0; padding-top: 28px; border-top: 1px solid var(--rule); color: var(--text); font-size: 1rem; line-height: 1.7; }
+.oe-step p strong { color: var(--navy); font-weight: 600; }
