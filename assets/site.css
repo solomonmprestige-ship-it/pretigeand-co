@@ -750,3 +750,4 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .lead-cta--two { flex-wrap: wrap; gap: 16px; }
 .oe-note { margin: 36px 0 0; padding-top: 28px; border-top: 1px solid var(--rule); color: var(--text); font-size: 1rem; line-height: 1.7; }
 .oe-step p strong { color: var(--navy); font-weight: 600; }
+.oe-note + .oe-note { margin-top: 16px; padding-top: 0; border-top: none; }
