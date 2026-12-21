@@ -3,6 +3,30 @@
   functions = "netlify/functions"
 
 [[redirects]]
+  from = "/financial-reality-session"
+  to = "/business-valuation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/financial-reality-session/"
+  to = "/business-valuation/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/investors"
+  to = "/mergers-and-acquisitions/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/investors/"
+  to = "/mergers-and-acquisitions/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/commercial-direction"
   to = "/founders/"
   status = 301
