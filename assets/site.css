@@ -776,3 +776,5 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
   body:not(.page-home) .sec-intro:has(> h2):has(> .prose > p:nth-child(3)) > h2 { position: sticky; top: 120px; }
 }
 .card-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+/* Readability of text over photographs (22 Dec, WCAG contrast) */
+.cover:not(.cover--plain) .cover-statement, .cover:not(.cover--plain) .cover-line, .cover:not(.cover--plain) .cover-eyebrow { text-shadow: 0 1px 14px rgba(0,0,0,0.55); }
