@@ -41,6 +41,7 @@ const FORMS = {
   // Investors page (capital investors, not buyers): Netlify's own email notification for this form is set in the Netlify UI
   'application-capital-investor': {
     label: 'Investor (capital)',
+    process: 'Investor',
     fields: [
       ['firm', 'Firm', 'profile'],
       ['sectors', 'Sectors', 'goals'],
