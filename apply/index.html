@@ -340,8 +340,9 @@ gtag('config', 'G-PMX1SWHYSB');
             <input class="f-input" type="tel" id="ci-phone" name="phone" required autocomplete="tel">
           </div>
           <div class="f-field">
-            <label class="f-lbl" for="ci-linkedin">LinkedIn profile (optional)</label>
-            <input class="f-input" type="url" id="ci-linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/…">
+            <label class="f-lbl" for="ci-linkedin">LinkedIn profile <span class="req">*</span></label>
+            <input class="f-input" type="url" id="ci-linkedin" name="linkedin" required placeholder="https://www.linkedin.com/in/…">
+            <label class="f-check" for="ci-no-linkedin" style="margin-top:10px"><input type="checkbox" id="ci-no-linkedin" name="no-linkedin" value="Yes"><span>I don&rsquo;t have a LinkedIn profile.</span></label>
           </div>
           <button type="submit" class="btn f-submit">Request an Open and Explore meeting →</button>
           <p class="f-privacy">We verify every firm before we arrange a meeting.<br>Your details are stored in our client database and handled as set out in our <a href="/privacy/">Privacy Notice</a>.</p>

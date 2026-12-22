@@ -46,6 +46,7 @@ const FORMS = {
     fields: [
       ['firm', 'Firm', 'profile'],
       ['linkedin', 'LinkedIn profile', 'profile'],
+      ['no-linkedin', 'Has no LinkedIn profile', 'profile'],
     ],
   },
   'application-property': {

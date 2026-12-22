@@ -227,3 +227,17 @@
     if (b) { b.style.display = 'block'; document.body.style.paddingBottom = b.offsetHeight + 'px'; }
   });
 })();
+
+// Investor form: the LinkedIn link is required unless "I don't have a LinkedIn profile" is ticked
+(function () {
+  var box = document.getElementById('ci-no-linkedin');
+  var url = document.getElementById('ci-linkedin');
+  if (!box || !url) return;
+  function sync() {
+    url.required = !box.checked;
+    url.disabled = box.checked;
+    if (box.checked) url.value = '';
+  }
+  box.addEventListener('change', sync);
+  sync();
+})();

@@ -217,3 +217,7 @@ for (const form of ['application-energy', 'application-commodities']) {
   { const { s, db } = withTasks(); await processApplication(buildApplication(bo('Selling the whole company').payload), db, at)
     assert.equal(s.tasks.length, 0); console.log('PASS other forms: no task') }
 }
+
+// Investor form: "I don't have a LinkedIn profile" ticked shows on the CRM record
+{ const a = buildApplication({ form_name: 'application-capital-investor', created_at: '2026-12-22T10:00:00Z', data: { 'form-name': 'application-capital-investor', name: 'Jane Public', email: 'jane@example.com', phone: '1', firm: 'Acme', 'no-linkedin': 'Yes' } })
+  assert.match(a.contact.background, /Has no LinkedIn profile: Yes/); console.log('PASS capital investor: no-LinkedIn tick recorded') }
