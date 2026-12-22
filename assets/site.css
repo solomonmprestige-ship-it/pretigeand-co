@@ -327,7 +327,7 @@ ul, ol { list-style: none; }
 .footer-col ul { display: flex; flex-direction: column; gap: 4px; }
 .footer-col a { font-size: 0.95rem; color: var(--muted); transition: color 0.2s ease; display: inline-flex; align-items: center; min-height: 32px; }
 .footer-col a:hover { color: var(--gold); }
-.footer-legal { padding: 28px 0 0; font-size: 0.82rem; line-height: 1.7; color: var(--muted); max-width: 900px; }
+.footer-legal { padding: 28px 0 0; font-size: 0.82rem; line-height: 1.7; color: var(--muted); max-width: none; }
 .footer-legal p { margin: 0 0 12px; }
 .footer-legal .footer-bottom { margin: 0; padding: 0; display: block; font: inherit; letter-spacing: normal; text-transform: none; color: var(--muted); }
 .footer-legal .footer-top { display: inline; min-height: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -779,7 +779,3 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 /* Readability of text over photographs (22 Dec, WCAG contrast) */
 .cover:not(.cover--plain) .cover-statement, .cover:not(.cover--plain) .cover-line, .cover:not(.cover--plain) .cover-eyebrow { text-shadow: 0 1px 14px rgba(0,0,0,0.55); }
 
-/* Investors small print under closing panel (22 Dec) */
-.opp-small { padding: 48px 0 64px; }
-.opp-small .wrap { max-width: 760px; }
-.opp-small .opp-disclaimer { max-width: none; }
