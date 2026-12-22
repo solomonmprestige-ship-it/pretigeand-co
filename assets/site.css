@@ -764,9 +764,9 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .partner-tbc { color: var(--muted); font-style: italic; }
 @media (max-width: 800px) { .partners { grid-template-columns: 1fr; } .partner { padding: 32px 24px 28px; } }
 
-/* ─── HOME ONLY (22 Dec trial): less cluttered paragraphs ─── */
-.page-home .item p { max-width: 62ch; }
-.page-home .item p + p { margin-top: 0.9em; }
+/* ─── Less cluttered paragraphs (home trial 22 Dec, site-wide on Sol's yes) ─── */
+.item p, .card-body p, .prose p { max-width: 62ch; }
+.item p + p { margin-top: 0.9em; }
 .page-home #in-action .items { row-gap: 56px; }
 .card-body p { margin-bottom: 12px; }
 .card-body p:last-child { margin-bottom: 0; }
