@@ -763,3 +763,8 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .partner .link-arrow { margin-top: auto; padding-top: 18px; }
 .partner-tbc { color: var(--muted); font-style: italic; }
 @media (max-width: 800px) { .partners { grid-template-columns: 1fr; } .partner { padding: 32px 24px 28px; } }
+
+/* ─── HOME ONLY (22 Dec trial): less cluttered paragraphs ─── */
+.page-home .item p { max-width: 62ch; }
+.page-home .item p + p { margin-top: 0.9em; }
+.page-home #in-action .items { row-gap: 56px; }
