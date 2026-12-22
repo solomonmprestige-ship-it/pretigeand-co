@@ -778,3 +778,8 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .card-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 /* Readability of text over photographs (22 Dec, WCAG contrast) */
 .cover:not(.cover--plain) .cover-statement, .cover:not(.cover--plain) .cover-line, .cover:not(.cover--plain) .cover-eyebrow { text-shadow: 0 1px 14px rgba(0,0,0,0.55); }
+
+/* Investors small print under closing panel (22 Dec) */
+.opp-small { padding: 48px 0 64px; }
+.opp-small .wrap { max-width: 760px; }
+.opp-small .opp-disclaimer { max-width: none; }

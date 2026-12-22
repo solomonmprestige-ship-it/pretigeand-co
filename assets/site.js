@@ -151,6 +151,11 @@
       intro: 'Tell us what you are looking for: sectors, deal size and location. We work with buyers seeking a controlling stake (50% or more).',
       formId: 'form-inv'
     },
+    'capital-investor': {
+      title: 'Book an Open and Explore meeting',
+      intro: 'Register below. We check your firm, then send you times for your Open and Explore meeting.',
+      formId: 'form-capinv'
+    },
     'property': {
       title: 'Apply to work with us',
       intro: 'Tell us about the property opportunity, and what you want to achieve.',

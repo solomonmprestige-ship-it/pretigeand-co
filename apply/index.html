@@ -317,6 +317,35 @@ gtag('config', 'G-PMX1SWHYSB');
           <button type="submit" class="btn f-submit">Submit application →</button>
           <p class="f-privacy">We read every application ourselves.<br>Your details are stored in our client database and handled as set out in our <a href="/privacy/">Privacy Notice</a>.</p>
         </form>
+        <form id="form-capinv" name="application-capital-investor" method="POST" action="/apply/success/investor/" data-netlify="true" netlify-honeypot="bot-field" style="display:none; flex-direction:column; gap:28px">
+          <input type="hidden" name="form-name" value="application-capital-investor">
+          <p hidden><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
+          <div class="f-row">
+            <div class="f-field">
+              <label class="f-lbl" for="ci-name">Name <span class="req">*</span></label>
+              <input class="f-input" type="text" id="ci-name" name="name" required autocomplete="name">
+            </div>
+            <div class="f-field">
+              <label class="f-lbl" for="ci-firm">Firm <span class="req">*</span></label>
+              <input class="f-input" type="text" id="ci-firm" name="firm" required autocomplete="organization">
+            </div>
+          </div>
+          <div class="f-field">
+            <label class="f-lbl" for="ci-email">Work email <span class="req">*</span></label>
+            <input class="f-input" type="email" id="ci-email" name="email" required autocomplete="email">
+            <p class="f-hint">Your email on your firm&rsquo;s own domain.</p>
+          </div>
+          <div class="f-field">
+            <label class="f-lbl" for="ci-phone">Telephone <span class="req">*</span></label>
+            <input class="f-input" type="tel" id="ci-phone" name="phone" required autocomplete="tel">
+          </div>
+          <div class="f-field">
+            <label class="f-lbl" for="ci-linkedin">LinkedIn profile (optional)</label>
+            <input class="f-input" type="url" id="ci-linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/…">
+          </div>
+          <button type="submit" class="btn f-submit">Request an Open and Explore meeting →</button>
+          <p class="f-privacy">We check every firm before we send meeting times.<br>Your details are stored in our client database and handled as set out in our <a href="/privacy/">Privacy Notice</a>.</p>
+        </form>
 
         <!-- FORM 3: PROPERTY -->
         <form id="form-prop" name="application-property" method="POST" action="/apply/success/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" style="display:none; flex-direction:column; gap:28px">
