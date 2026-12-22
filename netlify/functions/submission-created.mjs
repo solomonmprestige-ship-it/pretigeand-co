@@ -44,8 +44,7 @@ const FORMS = {
     process: 'Investor',
     fields: [
       ['firm', 'Firm', 'profile'],
-      ['sectors', 'Sectors', 'goals'],
-      ['amount-per-investment', 'Amount per investment', 'goals'],
+      ['linkedin', 'LinkedIn profile', 'profile'],
     ],
   },
   'application-property': {

@@ -152,8 +152,8 @@
       formId: 'form-inv'
     },
     'capital-investor': {
-      title: 'Arrange a meeting',
-      intro: 'Tell us your firm, the sectors you invest in and the amount per investment.',
+      title: 'Book an Open and Explore meeting',
+      intro: 'Register below. We check your firm, then send you times for your Open and Explore meeting.',
       formId: 'form-capinv'
     },
     'property': {
