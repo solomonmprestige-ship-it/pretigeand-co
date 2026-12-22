@@ -153,7 +153,7 @@
     },
     'capital-investor': {
       title: 'Book an Open and Explore meeting',
-      intro: 'Register below. We check your firm, then send you times for your Open and Explore meeting.',
+      intro: 'Register below. Once we\u2019ve verified your firm, we\u2019ll arrange your Open and Explore meeting.',
       formId: 'form-capinv'
     },
     'property': {
