@@ -770,3 +770,8 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .page-home #in-action .items { row-gap: 56px; }
 .card-body p { margin-bottom: 12px; }
 .card-body p:last-child { margin-bottom: 0; }
+/* Wide screens: long intro text sits beside its heading, not under it (22 Dec) */
+@media (min-width: 1000px) {
+  body:not(.page-home) .sec-intro:has(> h2):has(> .prose > p:nth-child(3)) { max-width: none; display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; align-items: start; }
+  body:not(.page-home) .sec-intro:has(> h2):has(> .prose > p:nth-child(3)) > h2 { position: sticky; top: 120px; }
+}
