@@ -770,3 +770,4 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .page-home #in-action .items { row-gap: 56px; }
 .card-body p { margin-bottom: 12px; }
 .card-body p:last-child { margin-bottom: 0; }
+.card-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
