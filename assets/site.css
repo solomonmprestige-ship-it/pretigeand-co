@@ -772,10 +772,12 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .card-body p:last-child { margin-bottom: 0; }
 /* Wide screens: long intro text sits beside its heading, not under it (22 Dec) */
 @media (min-width: 1000px) {
-  body:not(.page-home) .sec-intro:has(> h2):has(> .prose > p:nth-child(3)) { max-width: none; display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; align-items: start; }
-  body:not(.page-home) .sec-intro:has(> h2):has(> .prose > p:nth-child(3)) > h2 { position: sticky; top: 120px; }
+  body:not(.page-home) .sec-intro:has(> h2):has(> .prose) { max-width: none; display: grid; grid-template-columns: 5fr 7fr; column-gap: 72px; align-items: start; }
+  body:not(.page-home) .sec-intro:has(> h2):has(> .prose) > h2 { position: sticky; top: 120px; }
 }
 .card-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 /* Readability of text over photographs (22 Dec, WCAG contrast) */
 .cover:not(.cover--plain) .cover-statement, .cover:not(.cover--plain) .cover-line, .cover:not(.cover--plain) .cover-eyebrow { text-shadow: 0 1px 14px rgba(0,0,0,0.55); }
 
+/* No short text leaving a gap on the right under a row of boxes (Sol, 22 Dec: no white space) */
+body:not(.page-home) .cards + .prose p, body:not(.page-home) .cards + p, body:not(.page-home) .cards + .prose { max-width: none; }
