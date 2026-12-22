@@ -195,3 +195,25 @@ for (const form of ['application-energy', 'application-commodities']) {
   assert.equal(s.contacts.length, 1); assert.equal(s.steps.length, 1)
   console.log('PASS application-pia-sample: contact created, process Property, step 1 ticked')
 }
+
+// Investors page form: every enquiry also makes ONE open task due that day (Spain date), new or existing contact;
+// a failed task never loses the contact. Other forms make no task.
+{
+  const inv = (email = 'jane@example.com') => ({ payload: { form_name: 'application-capital-investor', created_at: '2026-12-22T23:30:00Z', data: { 'form-name': 'application-capital-investor', name: 'Jane Public', email, phone: '07700 900123', firm: 'Acme Family Office', linkedin: '' } } })
+  const withTasks = (contacts, fail) => { const f = fakeDb(contacts); f.s.tasks = []; f.db.insertTask = async r => { if (fail) throw new Error('db down'); f.s.tasks.push(r) }; return f }
+  const at = '2026-12-22T23:30:00.000Z'   // 00:30 on 23 Dec in Spain
+  { const { s, db } = withTasks(); const r = await processApplication(buildApplication(inv().payload), db, at)
+    assert.equal(r.action, 'created'); assert.equal(r.task, 'created'); assert.equal(s.tasks.length, 1)
+    const t = s.tasks[0]
+    assert.equal(t.subject, 'New investor enquiry: Jane Public'); assert.equal(t.status, 'open'); assert.equal(t.type, 'Note')
+    assert.equal(t.due_date, '2026-12-23'); assert.equal(t.contact_id, s.contacts[0].id); assert.match(t.fingerprint, /^website-task:/)
+    assert.equal(s.acts.length, 1); console.log('PASS capital investor: new contact + open task due the Spain date') }
+  { const { s, db } = withTasks([{ id: 'old1', email: 'jane@example.com', process: 'Investor' }]); const r = await processApplication(buildApplication(inv().payload), db, at)
+    assert.equal(r.action, 'duplicate-noted'); assert.equal(s.tasks.length, 1); assert.equal(s.tasks[0].contact_id, 'old1'); assert.equal(s.contacts.length, 1)
+    console.log('PASS capital investor: existing contact also gets the task, no second contact') }
+  { const { s, db } = withTasks([], true); const r = await processApplication(buildApplication(inv().payload), db, at)
+    assert.equal(r.task, 'failed'); assert.equal(s.contacts.length, 1); assert.equal(s.acts.length, 1)
+    console.log('PASS capital investor: task failure leaves contact and note saved') }
+  { const { s, db } = withTasks(); await processApplication(buildApplication(bo('Selling the whole company').payload), db, at)
+    assert.equal(s.tasks.length, 0); console.log('PASS other forms: no task') }
+}
