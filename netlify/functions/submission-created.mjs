@@ -42,6 +42,7 @@ const FORMS = {
   'application-capital-investor': {
     label: 'Investor (capital)',
     process: 'Investor',
+    task: 'New investor enquiry',   // also an open CRM task due that day (Spain date), so it shows on the Dashboard and Tasks page
     fields: [
       ['firm', 'Firm', 'profile'],
       ['linkedin', 'LinkedIn profile', 'profile'],
@@ -189,6 +190,8 @@ export function buildApplication(payload) {
   return {
     formName,
     formLabel: form.label,
+    task: form.task || null,
+    name,
     date,
     process,
     review,
@@ -222,7 +225,8 @@ export async function processApplication(app, db, nowIso) {
       body: `Applied via website: ${app.formName} on ${app.date}.`,
       activity_at: nowIso,
     })
-    return { action: 'created', contact_id: contact.id, process: app.process || null }
+    const task = await addTask(db, app, contact.id, nowIso)
+    return { action: 'created', contact_id: contact.id, process: app.process || null, ...(task ? { task } : {}) }
   }
 
   // Already known: never create a second contact and never overwrite a field
@@ -252,7 +256,36 @@ export async function processApplication(app, db, nowIso) {
     body: lines.join('\n'),
     activity_at: nowIso,
   })
-  return { action: 'duplicate-noted', contact_id: existing.id, process_set: setProcess }
+  const task = await addTask(db, app, existing.id, nowIso)
+  return { action: 'duplicate-noted', contact_id: existing.id, process_set: setProcess, ...(task ? { task } : {}) }
+}
+
+// Spain date (YYYY-MM-DD) of a moment: the CRM shows and files tasks by Spain date
+export function spainDate(iso) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
+}
+
+// Forms with a `task`: one open task, due the Spain date of the enquiry, linked to the contact.
+// Runs only after the contact and its note are saved; a failure here is logged and never undoes them.
+async function addTask(db, app, contactId, nowIso) {
+  if (!app.task) return null
+  try {
+    await db.insertTask({
+      contact_id: contactId,
+      type: 'Note',
+      status: 'open',
+      subject: `${app.task}: ${app.name}`,
+      body: `${app.task} via the website form (${app.formName}) on ${app.date}. Open the contact to see the details.`,
+      due_date: spainDate(nowIso),
+      due_time: null,
+      activity_at: nowIso,
+      fingerprint: `website-task:${contactId}:${nowIso}`,
+    })
+    return 'created'
+  } catch (e) {
+    console.error('[submission-created] task not saved (contact is saved):', e && e.message)
+    return 'failed'
+  }
 }
 
 // Step 1 (Apply) ticked by "website", plus its history row, the same as a person ticking it in the CRM
@@ -307,6 +340,9 @@ export function makeDb(key, fetchImpl = fetch) {
     },
     async insertStepLog(row) {
       await req('POST', 'process_step_log', row, 'return=minimal')
+    },
+    async insertTask(row) {
+      await req('POST', 'activities', row, 'return=minimal')
     },
     async insertActivity(row) {
       // fingerprint is built the same way the CRM builds it, so the same note cannot be added twice
