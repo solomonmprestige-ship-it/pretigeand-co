@@ -241,3 +241,20 @@
   box.addEventListener('change', sync);
   sync();
 })();
+
+/* Timeline cards: same height for every card (symmetry) */
+(function(){
+  var cards=document.querySelectorAll('.tl-card');
+  if(!cards.length) return;
+  function eq(){
+    var max=0;
+    cards.forEach(function(c){c.style.minHeight='';});
+    cards.forEach(function(c){
+      var d=c.style.display; c.style.display='flex';
+      max=Math.max(max,c.getBoundingClientRect().height); c.style.display=d;
+    });
+    cards.forEach(function(c){c.style.minHeight=Math.ceil(max)+'px';});
+  }
+  window.addEventListener('load',eq);
+  window.addEventListener('resize',eq);
+})();
