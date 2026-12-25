@@ -385,7 +385,8 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 .tl-section { padding: 48px 0 80px; }
 .tl-carousel { display: flex; align-items: center; gap: 16px; }
 .tl-grid-wrap { flex: 1; min-width: 0; overflow: hidden; }
-.tl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.tl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+@media (min-width: 701px) and (max-width: 1000px) { .tl-grid { gap: 28px; } .tl-card .brand-logo { gap: 8px; } .tl-card .pc-mark, .tl-card .wordmark { font-size: 1rem; } }
 .tl-card { display: none; flex-direction: column; }
 .tl-card.tl-visible { display: flex; }
 .tl-card .market-img-wrap {
