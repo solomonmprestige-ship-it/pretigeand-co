@@ -196,6 +196,18 @@ for (const form of ['application-energy', 'application-commodities']) {
   console.log('PASS application-pia-sample: contact created, process Property, step 1 ticked')
 }
 
+// Acquisition First Check "Request the sample" form: contact with process Buying a business, plus one open task to send it
+{
+  const a = buildApplication({ form_name: 'application-first-check-sample', created_at: '2026-12-27T09:00:00Z', data: { 'form-name': 'application-first-check-sample', name: 'Jane Public', email: 'jane@example.com', 'business-type': 'Accountancy practice', 'bot-field': '' } })
+  assert.equal(a.process, 'Buying a business')
+  assert.match(a.contact.background, /Kind of business they want to buy: Accountancy practice/)
+  const { s, db } = fakeDb(); s.tasks = []; db.insertTask = async r => { s.tasks.push(r) }
+  const r = await processApplication(a, db, '2026-12-27T09:00:00Z')
+  assert.equal(r.task, 'created'); assert.equal(s.contacts.length, 1); assert.equal(s.steps.length, 1)
+  assert.equal(s.tasks[0].subject, 'Send First Check sample: Jane Public'); assert.equal(s.tasks[0].due_date, '2026-12-27')
+  console.log('PASS application-first-check-sample: contact, process Buying a business, open task')
+}
+
 // Investors page form: every enquiry also makes ONE open task due that day (Spain date), new or existing contact;
 // a failed task never loses the contact. Other forms make no task.
 {
