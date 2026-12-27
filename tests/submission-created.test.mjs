@@ -7,7 +7,7 @@ const bo = (plan, more={}) => mk('application-business-owner', { company: 'Acme 
 
 // in-memory fake database
 function fakeDb(contacts = []) {
-  const s = { contacts: [...contacts], steps: [], logs: [], acts: [], calls: 0 }
+  const s = { contacts: [...contacts], steps: [], logs: [], acts: [], tasks: [], calls: 0 }
   return { s, db: {
     async findContactByEmail(e) { s.calls++; return s.contacts.find(c => c.email.toLowerCase() === e.toLowerCase()) || null },
     async insertContact(r) { s.calls++; const c = { id: 'c' + (s.contacts.length + 1), ...r }; s.contacts.push(c); return c },
@@ -16,6 +16,7 @@ function fakeDb(contacts = []) {
     async upsertStep(r) { s.steps.push(r) },
     async insertStepLog(r) { s.logs.push(r) },
     async insertActivity(r) { s.acts.push(r) },
+    async insertTask(r) { s.tasks.push(r) },
   } }
 }
 const run = async (sub, db) => { const a = buildApplication(sub.payload); assert.ok(!a.skip && !a.invalid, JSON.stringify(a)); return { a, r: await processApplication(a, db, '2026-10-04T09:00:00.000Z') } }
@@ -47,7 +48,8 @@ assert.ok(buildApplication(mk('application-property', { email: 'not-an-email' })
 assert.ok(buildApplication(mk('application-property', { name: '   ' }).payload).invalid); ok('empty name stops')
 assert.ok(buildApplication(mk('application-property', { name: 'x'.repeat(201) }).payload).invalid); ok('201-char name stops')
 assert.ok(!buildApplication(mk('application-property', { name: 'x'.repeat(200), description: 'y'.repeat(5000) }).payload).invalid); ok('200-char name and 5000-char text allowed')
-assert.ok(buildApplication(mk('application-property', { description: 'y'.repeat(5001) }).payload).invalid); ok('5001-char text stops')
+{ const a = buildApplication(mk('application-property', { description: 'y'.repeat(5001) }).payload)
+  assert.ok(!a.invalid); assert.match(a.contact.background, /y{5000} \[shortened/); ok('5001-char text is shortened, the applicant is still saved') }
 { const a = buildApplication(mk('application-property', { name: '<b>Jo</b> <script>alert(1)</script>Smith', description: '<img src=x onerror=1>Hello' }).payload)
   assert.ok(!/[<>]/.test(a.contact.name + a.contact.background)); assert.match(a.contact.background, /Hello/); ok('HTML tags stripped: ' + JSON.stringify(a.contact.name)) }
 
@@ -97,7 +99,7 @@ const KNOWN = {
     'follow_up_date','follow_up_note','relationship_type','process','reference_number'],
   process_steps: ['id','record_type','record_id','process','step','ticked','ticked_at','ticked_by','note','created_at'],
   process_step_log: ['id','record_type','record_id','process','step','action','done_at','done_by'],
-  activities: ['id','created_at','contact_id','company_id','deal_id','type','direction','subject','body','activity_at','fingerprint','status','due_date'],
+  activities: ['id','created_at','contact_id','company_id','deal_id','type','direction','subject','body','activity_at','fingerprint','status','due_date','due_time'],
 }
 // this function must never set these on contacts (a database rule turns company_name into a real company)
 const NEVER_SET = { contacts: ['company_name'] }
@@ -197,7 +199,7 @@ for (const form of ['application-energy', 'application-commodities']) {
 }
 
 // Investors page form: every enquiry also makes ONE open task due that day (Spain date), new or existing contact;
-// a failed task never loses the contact. Other forms make no task.
+// a failed task never loses the contact. Every other application form makes a task too.
 {
   const inv = (email = 'jane@example.com') => ({ payload: { form_name: 'application-capital-investor', created_at: '2026-12-22T23:30:00Z', data: { 'form-name': 'application-capital-investor', name: 'Jane Public', email, phone: '07700 900123', firm: 'Acme Family Office', linkedin: '' } } })
   const withTasks = (contacts, fail) => { const f = fakeDb(contacts); f.s.tasks = []; f.db.insertTask = async r => { if (fail) throw new Error('db down'); f.s.tasks.push(r) }; return f }
@@ -214,8 +216,15 @@ for (const form of ['application-energy', 'application-commodities']) {
   { const { s, db } = withTasks([], true); const r = await processApplication(buildApplication(inv().payload), db, at)
     assert.equal(r.task, 'failed'); assert.equal(s.contacts.length, 1); assert.equal(s.acts.length, 1)
     console.log('PASS capital investor: task failure leaves contact and note saved') }
-  { const { s, db } = withTasks(); await processApplication(buildApplication(bo('Selling the whole company').payload), db, at)
-    assert.equal(s.tasks.length, 0); console.log('PASS other forms: no task') }
+  for (const [form, label] of [['application-business-owner', 'Business owner'], ['application-investor', 'Investor'], ['application-property', 'Property'], ['application-energy', 'Energy'],
+    ['application-commodities', 'Commodities'], ['application-pia-sample', 'Property Investability Assessment sample'], ['application-introducer', 'Introducer'], ['application-some-new-form', 'some-new-form']]) {
+    for (const known of [[], [{ id: 'old1', email: 'jane@example.com', process: 'Property' }]]) {
+      const { s, db } = withTasks(known); const r = await processApplication(buildApplication(mk(form, {}).payload), db, at)
+      assert.equal(r.task, 'created'); assert.equal(s.tasks.length, 1); assert.equal(s.contacts.length, 1)
+      assert.equal(s.tasks[0].subject, `New website application (${label}): Jane Q Public`); assert.equal(s.tasks[0].status, 'open'); assert.equal(s.tasks[0].due_date, '2026-12-23')
+    }
+    console.log(`PASS ${form}: one open task, new or existing contact`)
+  }
 }
 
 // Investor form: "I don't have a LinkedIn profile" ticked shows on the CRM record
