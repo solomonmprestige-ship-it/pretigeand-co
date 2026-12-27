@@ -26,6 +26,9 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMX1SWHYSB"></script>
 <script>
+// Not counted: previews and tests, automated browsers, and any browser where Decline was pressed (Cookie settings)
+(function(){var c;try{c=localStorage.getItem('pc_consent');}catch(e){}
+if(c==='denied'||navigator.webdriver||!/^(www\.)?prestigeand\.co$/.test(location.hostname))window['ga-disable-G-PMX1SWHYSB']=true;})();
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', {
