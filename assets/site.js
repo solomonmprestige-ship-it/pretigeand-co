@@ -9,6 +9,8 @@
   try { stored = localStorage.getItem(CONSENT_KEY); } catch (e) { stored = null; }
 
   function pcConsent(choice) {
+    // Decline stops Google Analytics on this page at once; the line in each page's head keeps it off afterwards
+    if (choice === 'denied') window['ga-disable-G-PMX1SWHYSB'] = true;
     if (typeof gtag === 'function') {
       gtag('consent', 'update', {
         analytics_storage: choice,
