@@ -42,7 +42,7 @@ const FORMS = {
   'application-capital-investor': {
     label: 'Investor (capital)',
     process: 'Investor',
-    task: 'New investor enquiry',   // also an open CRM task due that day (Spain date), so it shows on the Dashboard and Tasks page
+    task: 'New investor enquiry',   // own wording for the task; every other form uses "New website application (<label>)"
     fields: [
       ['firm', 'Firm', 'profile'],
       ['linkedin', 'LinkedIn profile', 'profile'],
@@ -144,8 +144,8 @@ export function buildApplication(payload) {
   for (const [key, raw] of Object.entries(data)) {
     if (SKIP_KEYS.has(key) || key === 'name' || key === 'email' || key === 'phone') continue
     const v = clean(raw && typeof raw === 'object' ? JSON.stringify(raw) : raw)
-    if (v.length > MAX_TEXT) return { invalid: `field "${key}" is longer than ${MAX_TEXT} characters` }
-    if (v) answers[key] = v
+    // A very long answer is shortened, never a reason to leave the applicant out of the CRM
+    if (v) answers[key] = v.length > MAX_TEXT ? v.slice(0, MAX_TEXT) + ' [shortened: the full text is in Netlify Forms]' : v
   }
 
   // Process
@@ -191,7 +191,7 @@ export function buildApplication(payload) {
   return {
     formName,
     formLabel: form.label,
-    task: form.task || null,
+    task: form.task || `New website application (${form.label})`,   // every application makes an open CRM task due that day (Sol, 27 Dec 2026)
     name,
     date,
     process,
@@ -266,7 +266,7 @@ export function spainDate(iso) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
 }
 
-// Forms with a `task`: one open task, due the Spain date of the enquiry, linked to the contact.
+// Every application form: one open task, due the Spain date of the enquiry, linked to the contact, so it shows on the Dashboard and Tasks page.
 // Runs only after the contact and its note are saved; a failure here is logged and never undoes them.
 async function addTask(db, app, contactId, nowIso) {
   if (!app.task) return null
