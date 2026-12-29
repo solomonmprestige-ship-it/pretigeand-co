@@ -91,6 +91,16 @@ const FORMS = {
       ['project-type', 'Project type', 'goals'],
     ],
   },
+  // Acquisition First Check page: "Request the sample" (name, email, kind of business). A person sends the sample,
+  // so each request also makes an open CRM task due that day.
+  'application-first-check-sample': {
+    label: 'Acquisition First Check sample',
+    process: 'Buying a business',
+    task: 'Send First Check sample',
+    fields: [
+      ['business-type', 'Kind of business they want to buy', 'goals'],
+    ],
+  },
   'application-introducer': {
     label: 'Introducer',
     process: 'Introducer',
