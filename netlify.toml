@@ -16,13 +16,13 @@
 
 [[redirects]]
   from = "/investors"
-  to = "/buying-a-business/"
+  to = "/current-opportunities/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/investors/"
-  to = "/buying-a-business/"
+  to = "/current-opportunities/"
   status = 301
   force = true
 
