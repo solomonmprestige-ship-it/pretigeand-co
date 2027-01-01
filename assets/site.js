@@ -141,6 +141,9 @@
   if (!document.getElementById('form-bo')) return;
   var params = new URLSearchParams(window.location.search);
   var type = params.get('type') || 'business-owner';
+  // FACT_FIND: these types have a fact find, so the visitor goes straight to it. The others keep their form.
+  var factFind = { 'business-owner': '', 'investor': '/buying-a-business' };
+  if (type in factFind) { window.location.replace('https://crm.prestigeand.co/start' + factFind[type] + '?from=apply'); return; }
   var service = params.get('service') || '';
   var configs = {
     'business-owner': {
