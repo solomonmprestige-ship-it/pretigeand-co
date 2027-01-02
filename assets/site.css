@@ -784,3 +784,4 @@ html.reveal-on .r.is-in { opacity: 1; transform: none; }
 
 /* No short text leaving a gap on the right under a row of boxes (Sol, 22 Dec: no white space) */
 body:not(.page-home) .cards + .prose p, body:not(.page-home) .cards + p, body:not(.page-home) .cards + .prose { max-width: none; }
+.lead-body a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
