@@ -790,7 +790,7 @@ body:not(.page-home) .cards + .prose p, body:not(.page-home) .cards + p, body:no
 .cover--deep .cover-overlay { background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.74) 0%, rgba(17, 17, 17, 0.66) 45%, rgba(17, 17, 17, 0.42) 100%); }
 .cover--deep .cover-sub { color: #FFFFFF; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); }
 /* Home picture: London and New York; an even, lighter shade keeps the picture bright and the words clear */
-.cover--open .cover-overlay { background: radial-gradient(ellipse 52% 62% at 50% 44%, rgba(12,18,38,.50) 0%, rgba(12,18,38,.38) 55%, rgba(12,18,38,.06) 100%); }
+.cover--open .cover-overlay { background: radial-gradient(ellipse 52% 62% at 50% 44%, rgba(12,18,38,.40) 0%, rgba(12,18,38,.28) 55%, rgba(12,18,38,0) 100%); }
 .cover--open .cover-bg { object-position: center bottom; } .cover--open .cover-inner { max-width: 1040px; transform: translateY(-34px); } .cover--open .cover-statement { max-width: 11.6em; } .cover--open .cover-line { max-width: 860px; text-wrap: balance; }
-.cover.cover--open .cover-statement, .cover.cover--open .cover-line { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 2px 22px rgba(0,0,0,.65); }
-@media (max-width: 900px) and (orientation: portrait) { .cover--open .cover-bg { object-position: center bottom; } .cover--open .cover-inner { transform: translateY(-19.5vh); } .cover--open .cover-overlay { background: linear-gradient(180deg, rgba(38,22,34,.24) 0%, rgba(38,22,34,.34) 45%, rgba(26,20,34,.14) 75%); } }
+.cover.cover--open .cover-statement, .cover.cover--open .cover-line { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 2px 22px rgba(0,0,0,.65); } .cover.cover--open .cover-line { text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.75), 0 2px 22px rgba(0,0,0,.7); }
+@media (max-width: 900px) and (orientation: portrait) { .cover--open .cover-bg { object-position: center bottom; } .cover--open .cover-inner { transform: translateY(-19.5vh); } .cover--open .cover-overlay { background: linear-gradient(180deg, rgba(18,24,48,.26) 0%, rgba(18,24,48,.26) 42%, rgba(18,24,48,0) 62%); } }
