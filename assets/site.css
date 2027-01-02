@@ -791,5 +791,6 @@ body:not(.page-home) .cards + .prose p, body:not(.page-home) .cards + p, body:no
 .cover--deep .cover-sub { color: #FFFFFF; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8); }
 /* Home picture: London and New York; an even, lighter shade keeps the picture bright and the words clear */
 .cover--open .cover-overlay { background: linear-gradient(180deg, rgba(38,22,34,.04) 0%, rgba(38,22,34,.30) 30%, rgba(26,20,34,.32) 100%); }
+.cover--open .cover-inner { max-width: 1040px; } .cover--open .cover-statement { max-width: 11.6em; } .cover--open .cover-line { max-width: 860px; text-wrap: balance; }
 .cover.cover--open .cover-statement, .cover.cover--open .cover-line { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 2px 22px rgba(0,0,0,.65); }
-@media (max-width: 900px) and (orientation: portrait) { .cover--open .cover-bg { object-position: center top; } .cover--open .cover-inner { transform: translateY(-17vh); } .cover--open .cover-overlay { background: linear-gradient(180deg, rgba(38,22,34,.24) 0%, rgba(38,22,34,.34) 45%, rgba(26,20,34,.14) 75%); } }
+@media (max-width: 900px) and (orientation: portrait) { .cover--open .cover-bg { object-position: center top; } .cover--open .cover-inner { transform: translateY(-19.5vh); } .cover--open .cover-overlay { background: linear-gradient(180deg, rgba(38,22,34,.24) 0%, rgba(38,22,34,.34) 45%, rgba(26,20,34,.14) 75%); } }
