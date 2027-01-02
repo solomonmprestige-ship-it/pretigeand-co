@@ -194,6 +194,7 @@ ul, ol { list-style: none; }
 .cover--plain::before { border-color: var(--rule); inset: 24px; }
 .cover--open::before { display: none; }
 body:has(.cover--open) .frame { display: none; }
+@media (min-width: 901px) { .cover--open .cover-statement { font-size: clamp(2.9rem, 4.6vw, 5.5rem); max-width: 42vw; } .cover--open .cover-line { font-size: clamp(1.2rem, 1.7vw, 1.75rem); max-width: 42vw; } }
 @media (max-width: 900px) and (orientation: portrait) { .cover.cover--open { align-items: flex-end; padding-bottom: 156px; } }
 .cover--plain .cover-eyebrow { color: var(--gold); }
 .cover--plain .cover-statement { color: var(--navy); font-size: clamp(2.3rem, 4.8vw, 4.2rem); }
