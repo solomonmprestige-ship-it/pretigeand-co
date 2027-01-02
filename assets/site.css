@@ -792,4 +792,4 @@ body:not(.page-home) .cards + .prose p, body:not(.page-home) .cards + p, body:no
 /* Home picture: London and New York; an even, lighter shade keeps the picture bright and the words clear */
 .cover--open .cover-overlay { background: linear-gradient(180deg, rgba(38,22,34,.04) 0%, rgba(38,22,34,.30) 30%, rgba(26,20,34,.32) 100%); }
 .cover.cover--open .cover-statement, .cover.cover--open .cover-line { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 2px 22px rgba(0,0,0,.65); }
-@media (max-width: 900px) and (orientation: portrait) { .cover--open .cover-bg { object-position: center top; } .cover--open .cover-inner { transform: translateY(16vh); } }
+@media (max-width: 900px) and (orientation: portrait) { .cover--open .cover-bg { object-position: center top; } .cover--open .cover-inner { transform: translateY(-17vh); } .cover--open .cover-overlay { background: linear-gradient(180deg, rgba(38,22,34,.24) 0%, rgba(38,22,34,.34) 45%, rgba(26,20,34,.14) 75%); } }
