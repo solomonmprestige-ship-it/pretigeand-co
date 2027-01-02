@@ -192,6 +192,8 @@ ul, ol { list-style: none; }
 /* Plain cover, used where a page has no cover image */
 .cover--plain { background: var(--alt); min-height: 0; padding: 120px var(--gutter) 96px; border-bottom: 1px solid var(--rule); }
 .cover--plain::before { border-color: var(--rule); inset: 24px; }
+.cover--open::before { display: none; }
+body:has(.cover--open) .frame { display: none; }
 .cover--plain .cover-eyebrow { color: var(--gold); }
 .cover--plain .cover-statement { color: var(--navy); font-size: clamp(2.3rem, 4.8vw, 4.2rem); }
 .cover--plain .cover-line { color: var(--text); }
